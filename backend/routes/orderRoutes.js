@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const c = require("../controllers/orderController");
+const { protect, staffOnly } = require("../middleware/auth");
+router.post("/", protect, c.createOrder);
+router.get("/my", protect, c.myOrders);
+router.get("/kitchen", protect, staffOnly, c.kitchenOrders);
+router.get("/sales/today", protect, staffOnly, c.dailySales);
+router.get("/:id", protect, c.getOrder);
+router.patch("/:id/status", protect, staffOnly, c.updateStatus);
+module.exports = router;
